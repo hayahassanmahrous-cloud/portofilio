@@ -11,7 +11,7 @@
     intro: { count: 41, path: i => `./intro/i${String(i).padStart(3, '0')}.webp` },
     loop:  { count: 1, path: () => './loop/home.webp' },
     ball:  { count: 32, path: i => `./loop/ball/b${String(i).padStart(3, '0')}.webp` },   // the glowing orb, transparent frames on top of the still
-    showreel: { id: '1249816233' },
+    showreel: { id: '1251092959' },
     compareSource: 'local',   // 'local' = instant (recommended) · 'vimeo' = your Vimeo versions
     vimeoCompare: { genka: { id: '1247734705', h: '13a37f51ef' }, final: { id: '1247734706', h: '086fb55e4e' } },
     genkaLocal: { genkaVideo: './media/genka.mp4', finalVideo: './media/final.mp4' },
@@ -207,7 +207,7 @@
       if (io) io.disconnect(); const g = groups[gi], list = ordered(g);
       items = list.map((st, n) => {
         const it = document.createElement('figure'); it.className = 'proj__item'; let el;
-        if (st.video) { el = document.createElement('video'); el.src = st.video; el.loop = true; el.muted = true; el.defaultMuted = true; el.controls = true; el.playsInline = true; el.setAttribute('playsinline', ''); el.preload = n === 0 ? 'auto' : 'metadata'; el.className = 'is-video'; }
+        if (st.video) { el = document.createElement('video'); el.src = st.video; el.loop = true; el.muted = false; el.controls = true; el.playsInline = true; el.setAttribute('playsinline', ''); el.preload = n === 0 ? 'auto' : 'metadata'; el.className = 'is-video'; }
         else { el = document.createElement('img'); el.src = st.img; el.alt = w.title + ' — ' + T('st.' + st.k, st.label); el.decoding = 'async'; el.loading = n === 0 ? 'eager' : 'lazy';
           el.addEventListener('load', () => { if (el.naturalHeight > el.naturalWidth * 1.1) it.classList.add('is-tall'); }); }
         const cap = document.createElement('figcaption'); cap.textContent = T('st.' + st.k, st.label);
@@ -224,7 +224,7 @@
       if ('IntersectionObserver' in window) {
         io = new IntersectionObserver(es => es.forEach(e => {
           const v = $('video', e.target), n = items.indexOf(e.target);
-          if (e.isIntersecting) { if (v) { v.play().catch(() => {}); } if (e.intersectionRatio > .5) mark(n); } else if (v) v.pause();
+          if (e.isIntersecting) { if (v) { v.play().catch(() => { v.muted = true; v.play().catch(() => {}); }); } if (e.intersectionRatio > .5) mark(n); } else if (v) v.pause();
         }), { root: scroll, threshold: [0, .5] });
         items.forEach(it => io.observe(it));
       } else { const v = $('video', items[0]); v && v.play().catch(() => {}); }
@@ -628,7 +628,7 @@
       const b = e.target.closest && e.target.closest('[data-lb]'); if (!b) return;
       const w = WORK[+b.dataset.lb]; let f;
       if (w.stages || w.groups) { f = buildProject(w); }
-      else if (w.video) { f = document.createElement('video'); f.src = w.video; f.autoplay = true; f.loop = true; f.controls = true; f.muted = true; f.playsInline = true; f.setAttribute('playsinline', ''); setTimeout(() => f.play().catch(() => {}), 0); }
+      else if (w.video) { f = document.createElement('video'); f.src = w.video; f.autoplay = true; f.loop = true; f.controls = true; f.muted = false; f.playsInline = true; f.setAttribute('playsinline', ''); setTimeout(() => f.play().catch(() => { f.muted = true; f.play().catch(() => {}); }), 0); }
       else if (w.img) { f = document.createElement('img'); f.src = w.img.replace('=w1280', '=w2000'); f.alt = w.title; f.onerror = () => { f.onerror = null; f.src = w.img; }; }
       else { f = document.createElement('iframe'); f.src = w.yt ? `https://www.youtube.com/embed/${w.yt}?autoplay=1&rel=0` : vimeoSrc(w); f.allow = 'autoplay; fullscreen; picture-in-picture'; f.allowFullscreen = true; f.title = w.title; }
       const num = (b.querySelector('.card__cap b') || {}).textContent || String(+b.dataset.lb + 1).padStart(2, '0');
@@ -747,6 +747,20 @@
   /* ============================================================
      Boot: loader (intro animation) → landing loop
      ============================================================ */
+  // Toon Boom reel on the home page: starts by itself when scrolled into view, sound comes on at the first tap/scroll/key
+  (() => {
+    const v = $('#tbVideo'); if (!v) return;
+    v.loop = true; v.muted = true; let armed = false, vis = false, armedAt = 0;
+    const hold = on => { try { window.hayaMusic && hayaMusic.hold && hayaMusic.hold(on); } catch (e) {} };
+    const sound = () => { if (!armed) return; v.muted = false; v.volume = 1; if (vis && !v.paused) hold(true); };
+    const go = () => { v.play().then(() => { if (armed) sound(); }).catch(() => {}); };
+    ['pointerdown', 'keydown', 'touchend', 'click'].forEach(ev => addEventListener(ev, () => { if (!armed) armedAt = performance.now(); armed = true; sound(); }, { passive: true, capture: true }));
+    v.addEventListener('volumechange', () => { if (!v.muted && !v.paused) hold(true); });
+    v.addEventListener('pause', () => { hold(false); if (armedAt && performance.now() - armedAt < 500 && vis) v.play().catch(() => {}); }); v.addEventListener('ended', () => hold(false));
+    v.addEventListener('play', () => { if (!v.muted) hold(true); });
+    new IntersectionObserver(es => es.forEach(e => { vis = e.isIntersecting; if (vis) go(); else { v.pause(); hold(false); } }), { threshold: .5 }).observe(v);
+  })();
+
   const loader = $('#loader'), num = $('#loaderNum'), bar = $('#loaderBar'), skip = $('#loaderSkip');
   let revealed = false, introPlayer = null, loopPlayer = null, ballPlayer = null;
 

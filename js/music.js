@@ -46,7 +46,7 @@
   const save = () => store.set('hayaMusicT', String(ended ? 999 : (a.currentTime || 0)), true);
   setInterval(save, 1000); addEventListener('pagehide', save);
 
-  window.hayaMusic = { start: () => play(), playing: () => !a.paused, wanted: () => want };
+  window.hayaMusic = { hold: on => { held = !!on || !!(modal && !modal.hidden); held ? stop() : play(); }, start: () => play(), playing: () => !a.paused, wanted: () => want };
 
   const mount = () => { document.body.appendChild(btn); paint(); };
   document.body ? mount() : addEventListener('DOMContentLoaded', mount);

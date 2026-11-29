@@ -9,19 +9,21 @@
    ============================================================ */
 window.HAYA_WORK = [
   // --- one project = one card; the viewer steps through its stages (rough → genka → douga → clean-up → final) ---
+  { title: 'Intro Animation', cat: '2d', desc: '', cover: './media/proj/cover-intro.webp', stages: [
+      { k: 'rough',       label: 'Rough',          video: './media/proj/intro-rough.mp4' },
+      { k: 'genka_douga', label: 'Genka & Douga',  video: './media/proj/intro-genka.mp4' },
+      { k: 'final',       label: 'Final',          video: './media/proj/intro-final.mp4' } ] },
   { title: 'Jujutsu Kaisen — Rough Animation & Stills', cat: '2d', desc: '', cover: './media/proj/cover-jjk.webp', groups: [
       { k: 'anim', label: 'Rough animation', stages: [ { k: 'rough', label: 'Rough', video: './media/proj/jjk-rough.mp4' } ] },
       { k: 'shot', n: 1, stages: [ { k: 'rough', label: 'Rough', img: './art/jjk-s1-rough.webp' }, { k: 'key2', label: 'Second key animation', img: './art/jjk-s1-key.webp' }, { k: 'final', label: 'Final', img: './art/jjk-s1-final.webp' } ] },
       { k: 'shot', n: 2, stages: [ { k: 'rough', label: 'Rough', img: './art/jjk-s2-rough.webp' }, { k: 'cleanup', label: 'Clean-up', img: './art/jjk-s2-clean.webp' }, { k: 'final', label: 'Final', img: './art/jjk-s2-final.webp' } ] },
       { k: 'shot', n: 3, stages: [ { k: 'rough', label: 'Rough', img: './art/jjk-s3-rough.webp' }, { k: 'cleanup', label: 'Clean-up', img: './art/jjk-s3-clean.webp' }, { k: 'final', label: 'Final', img: './art/jjk-s3-final.webp' } ] } ] },
-  { title: 'Intro Animation', cat: '2d', desc: '', cover: './media/proj/cover-intro.webp', stages: [
-      { k: 'rough',       label: 'Rough',          video: './media/proj/intro-rough.mp4' },
-      { k: 'genka_douga', label: 'Genka & Douga',  video: './media/proj/intro-genka.mp4' },
-      { k: 'final',       label: 'Final',          video: './media/proj/intro-final.mp4' } ] },
   { title: 'Douja — Library Scene', cat: '2d', desc: '', cover: './media/proj/cover-library.webp', stages: [
       { k: 'rough_genka_douga', label: 'Rough · Genka · Douga', video: './media/proj/lib-rough.mp4' },
       { k: 'cleanup',           label: 'Clean-up',              video: './media/proj/lib-cleanup.mp4' } ] },
-  { id: '1166961421', desc: '', title: 'Animation',  cat: '2d' },
+  { title: 'Glass Perspective & Character Rig', cat: '2d', cover: './media/tb/cover-glass.webp', stages: [ { k: 'glass', label: 'Glass perspective animation', video: './media/tb/action.mp4' }, { k: 'charrig', label: 'Character rig', video: './media/tb/rig.mp4' } ] },
+  { title: 'Skateboard — Final & Prep', cat: '2d', cover: './media/tb/cover-final.webp', stages: [ { k: 'skate', label: 'Skateboard final', video: './media/tb/final.mp4' }, { k: 'prep', label: 'Prep — scene build (time-lapse)', video: './media/tb/build.mp4' } ] },
+  { title: 'Walk Cycle & Rig Animation', cat: '2d', cover: './media/tb/cover-rig.webp', stages: [ { k: 'walk', label: 'Walk cycle', video: './media/tb/runcycle.mp4' }, { k: 'rig', label: 'Rig animation', video: './media/tb/rig-nodes.mp4' } ] },
   { id: '1166960065', desc: '', title: 'Shot 1',     cat: '2d' },
   { id: '1166959849', desc: '', title: 'Shot 2',     cat: '2d' },
   { id: '1166966630', desc: '', title: 'Shot 3',     cat: '2d' },
