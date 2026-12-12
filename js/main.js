@@ -687,7 +687,7 @@
     const narrow = W < 900;
     let fx = !narrow || rw <= W ? .5 : Math.min(1, Math.max(0, (ART.orbX * rw - W / 2) / (rw - W)));
     let fy = 0, wmul = 0;
-    if (phone) { wmul = 1; rw = W; rh = rw * ART.h / ART.w; fx = .5; fy = 1; }
+    if (phone) { wmul = 1.3; rw = W * wmul; rh = rw * ART.h / ART.w; fx = .4; fy = 1; }
     stage.style.setProperty('--ox', (W - rw) * fx + 'px');
     stage.style.setProperty('--oy', (H - rh) * fy + 'px');
     stage.style.setProperty('--u', rw / 100 + 'px');
