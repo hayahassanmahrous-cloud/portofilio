@@ -561,9 +561,8 @@ html.rtl .tb__txt{text-align:right}
 .tb__more{margin-top:22px}
 .process .tb{margin-top:0;margin-bottom:clamp(56px,8vw,110px)}
 
-/* phones: whole scene visible (ball + her face); the name sits in the sky above the art */
+/* phones: same composition as desktop — the whole 16:9 scene scaled to the width, name over the orb */
 @media (max-width:600px){
-  .hero__stage{height:calc(100vw * 1.012 + 200px);min-height:0;max-height:none}
-  .hero__orbtext{left:50%;top:150px;width:88%}
-  #loopCanvas,#ballCanvas{-webkit-mask-image:linear-gradient(transparent 30%,#000 46%,#000 90%,transparent);mask-image:linear-gradient(transparent 30%,#000 46%,#000 90%,transparent)}
+  .hero__stage{height:calc(56.25vw + 76px);min-height:0;max-height:none;-webkit-mask-image:linear-gradient(#000 0,#000 80%,transparent 100%);mask-image:linear-gradient(#000 0,#000 80%,transparent 100%)}
+  #loopCanvas,#ballCanvas{-webkit-mask-image:linear-gradient(transparent 80px,#000 160px);mask-image:linear-gradient(transparent 80px,#000 160px)}
 }
