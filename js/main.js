@@ -85,7 +85,7 @@
       this.resize();
     }
     resize() {
-      const dpr = Math.min(devicePixelRatio || 1, 2);
+      const dpr = (document.documentElement.classList.contains("dm") ? 1 : Math.min(devicePixelRatio || 1, 2));
       const r = this.c.getBoundingClientRect();
       this.c.width = Math.max(2, Math.round(r.width * dpr));
       this.c.height = Math.max(2, Math.round(r.height * dpr));
@@ -343,7 +343,7 @@
     ['spark', 'star4', 'flower'].forEach(loadSprite);
     const canvas = $('#fx'), ctx = canvas.getContext('2d');
     const cur = $('#cur'), imgs = $$('.cur__img', cur), tag = $('#curTag');
-    const dpr = () => Math.min(devicePixelRatio || 1, 2);
+    const dpr = () => (document.documentElement.classList.contains("dm") ? 1 : Math.min(devicePixelRatio || 1, 2));
     const size = () => { canvas.width = innerWidth * dpr(); canvas.height = innerHeight * dpr(); };
     size(); addEventListener('resize', size);
 
@@ -687,7 +687,7 @@
     const narrow = W < 900;
     let fx = !narrow || rw <= W ? .5 : Math.min(1, Math.max(0, (ART.orbX * rw - W / 2) / (rw - W)));
     let fy = 0, wmul = 0;
-    if (phone) { wmul = 1.8; rw = W * wmul; rh = rw * ART.h / ART.w; fx = .55; fy = 1; }
+    if (phone) { wmul = 1; rw = W; rh = rw * ART.h / ART.w; fx = .5; fy = 1; }
     stage.style.setProperty('--ox', (W - rw) * fx + 'px');
     stage.style.setProperty('--oy', (H - rh) * fy + 'px');
     stage.style.setProperty('--u', rw / 100 + 'px');
