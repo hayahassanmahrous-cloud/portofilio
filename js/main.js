@@ -95,7 +95,7 @@
       const img = this.set[i];
       if (!img || !img.complete || !img.naturalWidth) return;
       const { width: cw, height: ch } = this.c;
-      const s = (this.cover ? Math.max : Math.min)(cw / img.naturalWidth, ch / img.naturalHeight);
+      const s = this.wmul ? cw * this.wmul / img.naturalWidth : (this.cover ? Math.max : Math.min)(cw / img.naturalWidth, ch / img.naturalHeight);
       const w = img.naturalWidth * s, h = img.naturalHeight * s;
       this.ctx.clearRect(0, 0, cw, ch);
       this.ctx.drawImage(img, (cw - w) * this.fx, (ch - h) * this.fy, w, h);
@@ -682,15 +682,17 @@
   function layoutHero() {
     const stage = $('#stage'); if (!stage) return;
     const W = stage.clientWidth, H = stage.clientHeight; if (!W || !H) return;
-    const rw = Math.max(W, H * ART.w / ART.h), rh = rw * ART.h / ART.w;
+    const phone = W < 600;                       // phones: show the whole scene (ball + her face), not a thin slice
+    let rw = Math.max(W, H * ART.w / ART.h), rh = rw * ART.h / ART.w;
     const narrow = W < 900;
-    const fx = !narrow || rw <= W ? .5 : Math.min(1, Math.max(0, (ART.orbX * rw - W / 2) / (rw - W)));
-    const fy = 0;
+    let fx = !narrow || rw <= W ? .5 : Math.min(1, Math.max(0, (ART.orbX * rw - W / 2) / (rw - W)));
+    let fy = 0, wmul = 0;
+    if (phone) { wmul = 1.8; rw = W * wmul; rh = rw * ART.h / ART.w; fx = .55; fy = 1; }
     stage.style.setProperty('--ox', (W - rw) * fx + 'px');
     stage.style.setProperty('--oy', (H - rh) * fy + 'px');
     stage.style.setProperty('--u', rw / 100 + 'px');
-    if (loopPlayer) { loopPlayer.fx = fx; loopPlayer.fy = fy; loopPlayer.resize(); }
-    if (ballPlayer) { ballPlayer.fx = innerWidth < 760 ? .8 : fx; ballPlayer.fy = fy; ballPlayer.resize(); }
+    if (loopPlayer) { loopPlayer.fx = fx; loopPlayer.fy = fy; loopPlayer.wmul = wmul; loopPlayer.resize(); }
+    if (ballPlayer) { ballPlayer.fx = fx; ballPlayer.fy = fy; ballPlayer.wmul = wmul; ballPlayer.resize(); }
     layoutHero.fx = fx; layoutHero.fy = fy;
   }
 
@@ -766,7 +768,6 @@
 
   function startLanding() {
     loopPlayer = new Player($('#loopCanvas'), sets.loop, { cover: true, loop: true });
-    if (innerWidth < 760) loopPlayer.fx = .8;   // on phones keep the girl in view
     const bc = $('#ballCanvas');
     if (bc) {
       loadSet('ball', 1).then(() => {
