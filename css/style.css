@@ -563,12 +563,15 @@ html.rtl .tb__txt{text-align:right}
 
 /* phones: the desktop hero, scaled to the screen width (same layout as the desktop landing) */
 @media (max-width:600px){
+  .nav{position:relative;top:0;margin-top:0;padding-top:12px;padding-bottom:12px;width:100%;padding-inline:var(--gut)}
   .hero{height:66vw;min-height:0;overflow:clip}
   .hero__stage{position:absolute;inset:0;height:auto;min-height:0;max-height:none;-webkit-mask-image:none;mask-image:none}
   #loopCanvas,#ballCanvas{-webkit-mask-image:none;mask-image:none}
   .hero::after{display:block}
-  .hero__orbtext{left:calc(var(--ox) + var(--u) * 33.2);top:calc(var(--oy) + var(--u) * 19.29 + 11vw);width:calc(var(--u) * 34)}
-  .hero__foot{position:absolute;left:0;right:0;bottom:calc(9vw * .45 + 8vw);flex-direction:row;align-items:center;gap:3vw;margin-top:0;padding-bottom:0;padding-inline:4.5vw}
+  .hero__orbtext{left:calc(var(--ox) + var(--u) * 33.2);top:calc(var(--oy) + var(--u) * 19.29 + 2vw);width:calc(var(--u) * 34)}
+  .hero__foot{position:absolute;left:0;right:0;bottom:calc(9vw * .45 + 9vw);flex-direction:row;align-items:center;gap:3vw;margin-top:0;padding-bottom:0;padding-inline:4.5vw}
+  section.sec.process{padding-top:0}
+  .hero{margin-bottom:-3vw}
   .hero__role{font-size:calc(var(--u) * 1.65);margin-top:calc(var(--u) * 1.4)}
   .hero__tag{font-size:3.3vw;line-height:1.1}
   .hero__foot .btn{font-size:2.6vw;padding:1.6vw 3.4vw;gap:1.6vw;min-height:0}
